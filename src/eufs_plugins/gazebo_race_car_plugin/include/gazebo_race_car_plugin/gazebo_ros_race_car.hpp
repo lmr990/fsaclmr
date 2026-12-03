@@ -170,6 +170,8 @@ class RaceCarPlugin : public gazebo::ModelPlugin {
     // Command queue for control delays
     ackermann_msgs::msg::AckermannDriveStamped _last_cmd;
     double _control_delay;
+    // Hard-stop if no command received within this many sim seconds.
+    double _cmd_timeout;
     // Steering rate limit variables
     double _max_steering_rate, _steering_lock_time;
     int counter = 0;

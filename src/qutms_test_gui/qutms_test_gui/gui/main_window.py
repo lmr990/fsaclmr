@@ -1,8 +1,14 @@
 """Main window: assembles all pages and wires ROS2 / process / GUI signals."""
 
-from PySide6.QtCore import Qt
+import time
+
+from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import (
-    QMainWindow, QTabWidget, QVBoxLayout, QWidget, QStatusBar
+    QMainWindow, QTabWidget, QVBoxLayout, QWidget, QStatusBar, QMessageBox
+)
+
+from rclpy.qos import (
+    QoSDurabilityPolicy, QoSHistoryPolicy, QoSProfile, QoSReliabilityPolicy
 )
 
 from qutms_test_gui.gui.dashboard import DashboardPage
@@ -31,6 +37,18 @@ MONITORED_TOPICS = [
     ("/system/ros_state", "driverless_msgs.msg.ROSStateStamped"),
 ]
 
+# Emergency-stop publishers are TRANSIENT_LOCAL so a late-joining watchdog /
+# plugin subscriber still receives the latched shutdown + zero-speed command
+# instead of losing a one-shot publish during discovery.
+ESTOP_QOS = QoSProfile(
+    reliability=QoSReliabilityPolicy.RELIABLE,
+    durability=QoSDurabilityPolicy.TRANSIENT_LOCAL,
+    history=QoSHistoryPolicy.KEEP_LAST,
+    depth=10,
+)
+ESTOP_REPEAT_HZ = 10.0
+ESTOP_SUBSCRIBER_WAIT_SEC = 2.0
+
 
 class MainWindow(QMainWindow):
     def __init__(self):
@@ -50,6 +68,13 @@ class MainWindow(QMainWindow):
             sweep_targets={"skidpad_planner_node", "skidpad_yolo_warmup"}
         )
         self._last_sim_skidpad = False
+
+        # --- Emergency stop: persistent publishers + 10 Hz repeat ---------
+        self._estop_shutdown_pub = None
+        self._estop_cmd_pub = None
+        self._estop_repeat_timer = QTimer(self)
+        self._estop_repeat_timer.setInterval(int(1000 / ESTOP_REPEAT_HZ))
+        self._estop_repeat_timer.timeout.connect(self._publish_estop_command)
 
         # --- Pages --------------------------------------------------------
         self.dashboard = DashboardPage()
@@ -81,6 +106,7 @@ class MainWindow(QMainWindow):
 
         # ROS2 graph -> Dashboard + Nodes + Topics pages.
         self.ros_manager.ros2_status_changed.connect(self.dashboard.set_ros2_connected)
+        self.ros_manager.ros2_status_changed.connect(self._on_ros2_status)
         self.ros_manager.graph_updated.connect(self._refresh_graph)
 
         # Topic stats -> Topics page.
@@ -134,6 +160,7 @@ class MainWindow(QMainWindow):
             self.topic_monitor.register_topics(MONITORED_TOPICS)
             self.topic_monitor.start()
             self.vehicle_state.start()
+            self._ensure_estop_publishers()
 
     # --- Snapshot pull-back (GUI thread) --------------------------------
     def _refresh_graph(self):
@@ -282,35 +309,114 @@ class MainWindow(QMainWindow):
         self._call_trigger_service("/system/reset_car_pos")
         self._call_trigger_service("/system/reset_cones")
 
+        # Reset clears the watchdog shutdown latch, so stop the GUI's
+        # emergency-stop zero-speed repeat and let the chain recover.
+        if self._estop_repeat_timer.isActive():
+            self._estop_repeat_timer.stop()
+            logger.info("Emergency-stop zero-speed repeat stopped by reset")
+
     def _on_emergency_stop(self):
         logger.warn("EMERGENCY STOP requested")
         if not self.ros_manager.ros2_ok or self.ros_manager.node is None:
-            logger.error("ROS2 not connected; emergency stop limited to logging")
+            msg = "ROS2 not connected; emergency stop CANNOT be published"
+            logger.error(msg)
+            self.statusBar().showMessage("EMERGENCY STOP FAILED: ROS2 not connected", 5000)
+            QMessageBox.critical(self, "Emergency Stop Failed", msg)
             return
-        # 1. Publish shutdown with emergency flag.
-        try:
-            from driverless_msgs.msg import Shutdown
-            pub = self.ros_manager.node.create_publisher(Shutdown, "/system/shutdown", 10)
-            pub.publish(Shutdown(emergency_shutdown=True))
-            logger.info("Published /system/shutdown (emergency_shutdown=True)")
-            self.ros_manager.node.destroy_publisher(pub)
-        except Exception as exc:
-            logger.error("Failed to publish shutdown: %s", exc)
-        # 2. Publish zero-speed driving command so eufs vehicle actually stops.
+        self._ensure_estop_publishers()
+        if self._estop_shutdown_pub is None or self._estop_cmd_pub is None:
+            msg = "Emergency-stop publishers unavailable"
+            logger.error(msg)
+            self.statusBar().showMessage("EMERGENCY STOP FAILED: publishers unavailable", 5000)
+            QMessageBox.critical(self, "Emergency Stop Failed", msg)
+            return
+
+        # 1. Publish shutdown with emergency flag (latches the watchdog stop).
+        from driverless_msgs.msg import Shutdown
+        if not self._wait_for_subscribers(self._estop_shutdown_pub, "/system/shutdown"):
+            logger.warn(
+                "No subscriber on /system/shutdown after %.1fs; publishing anyway",
+                ESTOP_SUBSCRIBER_WAIT_SEC,
+            )
+        self._estop_shutdown_pub.publish(Shutdown(emergency_shutdown=True))
+        logger.info("Published /system/shutdown (emergency_shutdown=True) [TRANSIENT_LOCAL]")
+
+        # 2. Repeat a zero-speed driving command at ESTOP_REPEAT_HZ so a
+        # one-shot zero cannot be overridden by the ~20 Hz tracker before the
+        # watchdog latch takes hold, and so late-joining subscribers
+        # (TRANSIENT_LOCAL) still receive the command.
+        self._publish_estop_command()
+        if not self._estop_repeat_timer.isActive():
+            self._estop_repeat_timer.start()
+            logger.info(
+                "Emergency-stop zero-speed repeat started at %.1f Hz "
+                "(stops on reset / window close)",
+                ESTOP_REPEAT_HZ,
+            )
+
+    # --- Emergency-stop helpers -----------------------------------------
+    def _on_ros2_status(self, ok: bool):
+        if ok:
+            self._ensure_estop_publishers()
+        else:
+            self._destroy_estop_publishers()
+
+    def _ensure_estop_publishers(self):
+        node = self.ros_manager.node
+        if node is None:
+            return
         try:
             from ackermann_msgs.msg import AckermannDriveStamped
-            pub = self.ros_manager.node.create_publisher(
-                AckermannDriveStamped, "/control/driving_command", 10
-            )
+            from driverless_msgs.msg import Shutdown
+            if self._estop_shutdown_pub is None:
+                self._estop_shutdown_pub = node.create_publisher(
+                    Shutdown, "/system/shutdown", ESTOP_QOS
+                )
+            if self._estop_cmd_pub is None:
+                self._estop_cmd_pub = node.create_publisher(
+                    AckermannDriveStamped, "/control/driving_command", ESTOP_QOS
+                )
+        except Exception as exc:
+            logger.error("Failed to create emergency-stop publishers: %s", exc)
+            self._destroy_estop_publishers()
+
+    def _destroy_estop_publishers(self):
+        self._estop_repeat_timer.stop()
+        node = self.ros_manager.node
+        for pub in (self._estop_shutdown_pub, self._estop_cmd_pub):
+            if pub is not None and node is not None:
+                try:
+                    node.destroy_publisher(pub)
+                except Exception:
+                    pass
+        self._estop_shutdown_pub = None
+        self._estop_cmd_pub = None
+
+    def _publish_estop_command(self):
+        if self._estop_cmd_pub is None:
+            return
+        try:
+            from ackermann_msgs.msg import AckermannDriveStamped
             cmd = AckermannDriveStamped()
             cmd.drive.speed = 0.0
             cmd.drive.steering_angle = 0.0
             cmd.drive.acceleration = 0.0
-            pub.publish(cmd)
-            logger.info("Published zero-speed /control/driving_command")
-            self.ros_manager.node.destroy_publisher(pub)
+            self._estop_cmd_pub.publish(cmd)
         except Exception as exc:
             logger.error("Failed to publish zero-speed command: %s", exc)
+
+    def _wait_for_subscribers(self, pub, topic: str) -> bool:
+        # Poll briefly for at least one matching subscriber before the first
+        # publish so the command is not dropped during topic discovery.
+        deadline = time.monotonic() + ESTOP_SUBSCRIBER_WAIT_SEC
+        while time.monotonic() < deadline:
+            try:
+                if pub.get_subscription_count() >= 1:
+                    return True
+            except Exception:
+                pass
+            time.sleep(0.05)
+        return False
 
     def _call_trigger_service(self, service_name: str):
         if not self.ros_manager.ros2_ok or self.ros_manager.node is None:
@@ -346,5 +452,6 @@ class MainWindow(QMainWindow):
         self.process_manager.shutdown()
         self.topic_monitor.stop()
         self.vehicle_state.stop()
+        self._destroy_estop_publishers()  # stop repeat timer + free pubs before node teardown
         self.ros_manager.stop()
         super().closeEvent(event)

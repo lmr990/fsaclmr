@@ -73,6 +73,11 @@ class SafetyWatchdogNode(Node):
         )
 
     def path_callback(self, msg: PathWithSpeeds) -> None:
+        # Reject empty paths the same way the path tracker does
+        # (node_path_tracker.py:166): an empty poses list must not refresh the
+        # staleness timestamp nor release an active stop.
+        if not msg.poses:
+            return
         self.last_path_mono = time.monotonic()
         if self.stop_active and not self.shutdown_latched:
             self.stop_active = False
@@ -92,12 +97,22 @@ class SafetyWatchdogNode(Node):
             self.get_logger().warn("Watchdog shutdown latch cleared by /system/reset.")
 
     def check_loop(self) -> None:
-        if self.last_path_mono is None:
-            return  # nothing ever published yet; tracker/path silence handled once driving starts
-
-        # latched emergency shutdown takes priority over fresh paths
+        # latched emergency shutdown takes priority over everything, including
+        # the cold-start window (must not be skipped while no path has arrived).
         if self.shutdown_latched:
             self.publish_stop("emergency shutdown latched")
+            return
+
+        if self.last_path_mono is None:
+            # Cold-start blind spot: no path ever received is treated as stale
+            # so the car enters stop protection immediately via the existing
+            # publish_stop channel (no new stop path invented).
+            if not self.stop_active:
+                self.stop_active = True
+                self.get_logger().error(
+                    "Watchdog triggered: no path received since start. Commanding stop."
+                )
+            self.publish_stop("no path since start")
             return
 
         path_age = time.monotonic() - self.last_path_mono

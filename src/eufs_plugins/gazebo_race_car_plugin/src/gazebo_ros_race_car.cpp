@@ -123,6 +123,7 @@ void RaceCarPlugin::initParams() {
     _odom_frame = _rosnode->declare_parameter("odom_frame", "odom");
     _base_frame = _rosnode->declare_parameter("base_frame", "base_link");
     _control_delay = _rosnode->declare_parameter("control_delay", 0.5);
+    _cmd_timeout = _rosnode->declare_parameter("command_timeout", 0.5);
     _pub_tf = _rosnode->declare_parameter("simulate_transform", false);
     _pub_gt = _rosnode->declare_parameter("publish_ground_truth", false);
     _simulate_slam = _rosnode->declare_parameter("simulate_slam", false);
@@ -477,13 +478,15 @@ void RaceCarPlugin::update() {
     _act_input.delta += (_des_input.delta - _act_input.delta >= 0 ? 1 : -1) *
                         std::min(_max_steering_rate * dt, std::abs(_des_input.delta - _act_input.delta));
 
-    // Ensure vehicle can drive
-    // if (_as_state.state != driverless_msgs::msg::State::DRIVING ||
-    //     (_world->SimTime() - _last_cmd_time).Double() > 0.5) {
-    //     _act_input.acc = -100.0;
-    //     _act_input.vel = 0.0;
-    //     _act_input.delta = 0.0;
-    // }
+    // Command timeout interlock: if no command has been received within
+    // _cmd_timeout sim seconds, force a hard stop. The AS-state branch is
+    // intentionally NOT restored (this stage does not depend on the state
+    // machine); only the staleness condition is enforced.
+    if ((_world->SimTime() - _last_cmd_time).Double() > _cmd_timeout) {
+        _act_input.acc = -100.0;
+        _act_input.vel = 0.0;
+        _act_input.delta = 0.0;
+    }
 
     counter++;
     if (counter == 100) {
