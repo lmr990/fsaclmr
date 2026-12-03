@@ -1,0 +1,41 @@
+node_bev_viz:
+  ros__parameters:
+    use_sim_time: true
+
+    # Output (wide 2:1 canvas: matches the GUI tab aspect ratio so the image
+    # fills the width without dark side bars and without horizontal stretch).
+    rate_hz: 15.0
+    width: 1024
+    height: 512
+
+    # Coverage (meters, in base_link frame: X forward, Y left).
+    # Zoomed out so the whole small_oval lap is visible at once. side_m keeps
+    # the 2:1 canvas aspect (W/span_y == H/span_x) — uniform scale, no bars.
+    forward_m: 35.0
+    back_m: 8.0
+    side_m: 45.5
+    margin_m: 2.5
+
+    # Layer switches
+    show_map_layer: true
+    show_frame_layer: true
+    show_path_layer: true
+    show_trajectory_layer: true
+
+    # Topics
+    map_topic: /mapping/cone_map
+    frame_topic: /slam/cone_detection
+    path_topic: /planning/midline_path
+    out_topic: /bev_viz/image
+
+    # Frames
+    base_frame: base_link
+    fixed_frame: track
+
+    # Freshness (seconds)
+    path_freshness_sec: 1.0
+    cone_freshness_sec: 2.0
+
+    # Trajectory history
+    traj_keep_sec: 30.0
+    traj_sample_hz: 5.0

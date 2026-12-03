@@ -20,7 +20,7 @@ yolo_detector_node:
     # Force CUDA; the GPU is shared with Gazebo's camera rendering so we
     # also enable FP16 and lower the Gazebo camera rate/resolution to keep
     # the CUDA queue short.
-    device: "cuda:0"
+    device: ""
     half: true  # FP16 on RTX 3060 ~2x faster, still accurate for cones
     # Detection timer period [s]. Lower = higher detection rate, but inference
     # takes ~0.1-0.3 s, so the timer self-paces and never queues frames.

@@ -319,7 +319,7 @@ Visualization Manager:
         Durability Policy: Volatile
         History Policy: Keep Last
         Reliability Policy: Reliable
-        Value: /slam/global_map
+        Value: /mapping/cone_map
       Value: true
     - Class: rviz_marker_plugins/ConeDetectionStamped
       Color: 200; 200; 200

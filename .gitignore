@@ -25,3 +25,7 @@ TCone-YOLO-main/runs/
 
 # GUI / runtime logs
 logs/
+
+# 外部参考项目（FSLART driverless_pipeline，仅本地阅读，不入库）
+driverless_pipeline-main/
+

@@ -17,6 +17,7 @@ from qutms_test_gui.gui.topics_page import TopicsPage
 from qutms_test_gui.gui.vehicle_page import VehiclePage
 from qutms_test_gui.gui.mission_page import MissionPage
 from qutms_test_gui.gui.logs_page import LogsPage
+from qutms_test_gui.gui.bev_page import BevPage
 
 from qutms_test_gui.ros.ros_manager import RosManager
 from qutms_test_gui.ros.topic_monitor import TopicMonitor
@@ -67,6 +68,11 @@ class MainWindow(QMainWindow):
         self.warmup_manager = ProcessManager(
             sweep_targets={"skidpad_planner_node", "skidpad_yolo_warmup"}
         )
+        # Pure-observer bev_viz node: its own sweep target so starting/stopping
+        # it never touches Gazebo or the running sim.
+        self.bev_manager = ProcessManager(
+            sweep_targets={"node_bev_viz", "bev_viz"}
+        )
         self._last_sim_skidpad = False
 
         # --- Emergency stop: persistent publishers + 10 Hz repeat ---------
@@ -83,6 +89,7 @@ class MainWindow(QMainWindow):
         self.vehicle_page = VehiclePage()
         self.mission_page = MissionPage()
         self.logs_page = LogsPage()
+        self.bev_page = BevPage(self.ros_manager, self.bev_manager)
 
         self.tabs = QTabWidget()
         self.tabs.addTab(self.dashboard, "Dashboard")
@@ -90,6 +97,7 @@ class MainWindow(QMainWindow):
         self.tabs.addTab(self.topics_page, "Topics")
         self.tabs.addTab(self.vehicle_page, "Vehicle")
         self.tabs.addTab(self.mission_page, "Mission")
+        self.tabs.addTab(self.bev_page, "BEV")
         self.tabs.addTab(self.logs_page, "Logs")
 
         self.setCentralWidget(self.tabs)
@@ -152,6 +160,15 @@ class MainWindow(QMainWindow):
             lambda line: logger.info("Warmup: %s", line.rstrip())
         )
 
+        # BEV observer node -> status bar + toggle button sync.
+        self.bev_manager.state_changed.connect(self._on_bev_state)
+        self.bev_manager.stdout_line.connect(
+            lambda line: logger.info("BEV: %s", line.rstrip())
+        )
+        self.bev_manager.stderr_line.connect(
+            lambda line: logger.warn("BEV-ERR: %s", line.rstrip())
+        )
+
     # --- ROS lifecycle ---------------------------------------------------
     def _start_ros(self):
         logger.info("Starting ROS2 manager")
@@ -160,6 +177,7 @@ class MainWindow(QMainWindow):
             self.topic_monitor.register_topics(MONITORED_TOPICS)
             self.topic_monitor.start()
             self.vehicle_state.start()
+            self.bev_page.start_subscription()
             self._ensure_estop_publishers()
 
     # --- Snapshot pull-back (GUI thread) --------------------------------
@@ -269,6 +287,12 @@ class MainWindow(QMainWindow):
     def _on_warmup_state(self, state: str):
         self.statusBar().showMessage(f"Skidpad warm-up: {state}")
         logger.info("Warm-up state: %s", state)
+
+    def _on_bev_state(self, state: str):
+        self.statusBar().showMessage(f"BEV node: {state}")
+        logger.info("BEV node state: %s", state)
+        running = state == "RUNNING"
+        self.bev_page.sync_toggle_state(running)
 
     # --- Mission / emergency control (real ROS2 interfaces) -------------
     def _on_start_mission(self, mission_id: int):
@@ -448,6 +472,8 @@ class MainWindow(QMainWindow):
         logger.info("Shutting down GUI")
         # Closing the window must not leave ros2 launch / gazebo / rviz /
         # the warm-up helper or its planner children running.
+        self.bev_page.stop_subscription()
+        self.bev_manager.shutdown()
         self.warmup_manager.shutdown()
         self.process_manager.shutdown()
         self.topic_monitor.stop()
