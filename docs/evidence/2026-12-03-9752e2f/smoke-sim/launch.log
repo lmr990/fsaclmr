@@ -1,0 +1,64 @@
+[INFO] [launch]: All log files can be found below /home/lmr/.ros/log/2026-12-03-19-05-14-564556-lmr-virtual-machine-117965
+[INFO] [launch]: Default logging verbosity is set to INFO
+WARNING: Package name "QUTMS_Embedded_Common" does not follow the naming conventions. It should start with a lower case letter and only contain lower case letters, digits, underscores, and dashes.
+warning: Using load_yaml() directly is deprecated. Use xacro.load_yaml() instead.
+[INFO] [gzserver-1]: process started with pid [118044]
+[INFO] [spawn_entity.py-2]: process started with pid [118046]
+[INFO] [joint_state_publisher-3]: process started with pid [118048]
+[INFO] [robot_state_publisher-4]: process started with pid [118050]
+[INFO] [yolo_detector_node-5]: process started with pid [118052]
+[INFO] [cone_mapper_node-6]: process started with pid [118054]
+[INFO] [cone_id_mapper_node-7]: process started with pid [118056]
+[INFO] [urinay_exec-8]: process started with pid [118058]
+[INFO] [urinay_path_bridge_node-9]: process started with pid [118062]
+[INFO] [path_tracker_node-10]: process started with pid [118068]
+[INFO] [safety_watchdog_node-11]: process started with pid [118073]
+[cone_mapper_node-6] [INFO] [1796295915.976675641] [cone_mapper_node]: ---Cone mapper initialised: slam/cone_detection -> /mapping/cone_map (merge_radius=0.5m, min_obs=3, confirm=4obs/1.0s/0.15m, gate=2.5*sigma cap 0.4m, tentative_age=5.0s)---
+[spawn_entity.py-2] [WARN] [1796295916.004225961] [spawn_robot]: '-spawn_service_timeout' is deprecated, use '-timeout' instead
+[urinay_path_bridge_node-9] [INFO] [1796295916.287481693] [urinay_path_bridge_node]: ---UrinayPathBridge node initialised---
+[cone_id_mapper_node-7] [INFO] [1796295916.307954570] [cone_id_mapper_node]: ---ConeIdMapper node initialised---
+[path_tracker_node-10] [INFO] [1796295916.371025269] [path_tracker_node]: ---Path tracker initialised (20Hz, Ld=2.0-8.0m, slip=off)---
+[yolo_detector_node-5] [INFO] [1796295916.473632131] [yolo_detector_node]: Loading YOLO model (this may take a few seconds)...
+[safety_watchdog_node-11] [INFO] [1796295916.530540890] [safety_watchdog_node]: ---Safety watchdog initialised (path timeout 2.0s wall-clock)---
+[safety_watchdog_node-11] [ERROR] [1796295918.606597956] [safety_watchdog_node]: Watchdog triggered: no path received since start. Commanding stop.
+[safety_watchdog_node-11] [INFO] [1796295918.607505633] [safety_watchdog_node]: stop command active (no path since start)
+[INFO] [spawn_entity.py-2]: process has finished cleanly [pid 118046]
+[gzserver-1] [INFO] [1796295919.112229841] [zed_camera_plugin]: Publishing camera info to [/zed2i/zed_node/rgb/camera_info]
+[gzserver-1] [INFO] [1796295919.113733492] [zed_camera_plugin]: Publishing depth camera info to [/zed2i/zed_node/depth/camera_info]
+[gzserver-1] [INFO] [1796295919.114486174] [zed_camera_plugin]: Publishing pointcloud to [/zed2i/zed_node/point_cloud/cloud_registered]
+[gzserver-1] [INFO] [1796295919.248821530] [race_car]: RaceCarPlugin Loaded
+[gzserver-1] [INFO] [1796295919.292142892] [cone_detection]: ConeDetectionPlugin Loaded
+[yolo_detector_node-5] /home/lmr/.local/lib/python3.10/site-packages/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.
+[yolo_detector_node-5]   warnings.warn("Unable to import Axes3D. This may be due to multiple versions of "
+[safety_watchdog_node-11] [INFO] [1796295920.612966672] [safety_watchdog_node]: stop command active (no path since start)
+[yolo_detector_node-5] [FATAL] [1796295921.122599350] [yolo_detector_node]: Failed to load YOLO model: Invalid CUDA '--device 0' requested, use '--device cpu' or pass valid CUDA device(s)
+[yolo_detector_node-5] Traceback (most recent call last):
+[yolo_detector_node-5]   File "/home/lmr/qutms_ws 12.02/qutms_ws/install/yolo_cone_detection/lib/yolo_cone_detection/yolo_detector_node", line 33, in <module>
+[yolo_detector_node-5]     sys.exit(load_entry_point('yolo_cone_detection==1.0.0', 'console_scripts', 'yolo_detector_node')())
+[yolo_detector_node-5]   File "/home/lmr/qutms_ws 12.02/qutms_ws/install/yolo_cone_detection/lib/python3.10/site-packages/yolo_cone_detection/node_yolo_detector.py", line 609, in main
+[yolo_detector_node-5]     node = YoloDetectorNode()
+[yolo_detector_node-5]   File "/home/lmr/qutms_ws 12.02/qutms_ws/install/yolo_cone_detection/lib/python3.10/site-packages/yolo_cone_detection/node_yolo_detector.py", line 265, in __init__
+[yolo_detector_node-5]     self.inference.warmup()
+[yolo_detector_node-5]   File "/home/lmr/qutms_ws 12.02/qutms_ws/install/yolo_cone_detection/lib/python3.10/site-packages/yolo_cone_detection/yolo_inference.py", line 99, in warmup
+[yolo_detector_node-5]     self.load()
+[yolo_detector_node-5]   File "/home/lmr/qutms_ws 12.02/qutms_ws/install/yolo_cone_detection/lib/python3.10/site-packages/yolo_cone_detection/yolo_inference.py", line 78, in load
+[yolo_detector_node-5]     device = select_device(self.device)
+[yolo_detector_node-5]   File "/home/lmr/qutms_ws 12.02/qutms_ws/src/TCone-YOLO-main/utils/torch_utils.py", line 118, in select_device
+[yolo_detector_node-5]     assert torch.cuda.is_available() and torch.cuda.device_count() >= len(device.replace(',', '')), \
+[yolo_detector_node-5] AssertionError: Invalid CUDA '--device 0' requested, use '--device cpu' or pass valid CUDA device(s)
+[ERROR] [yolo_detector_node-5]: process has died [pid 118052, exit code 1, cmd '/home/lmr/qutms_ws 12.02/qutms_ws/install/yolo_cone_detection/lib/yolo_cone_detection/yolo_detector_node --ros-args -r __node:=yolo_detector_node --params-file /home/lmr/qutms_ws 12.02/qutms_ws/install/yolo_cone_detection/share/yolo_cone_detection/config/yolo_detector.yaml --params-file /tmp/launch_params_axp9nehf'].
+[safety_watchdog_node-11] [INFO] [1796295922.630279842] [safety_watchdog_node]: stop command active (no path since start)
+[safety_watchdog_node-11] [INFO] [1796295924.739417774] [safety_watchdog_node]: stop command active (no path since start)
+[safety_watchdog_node-11] [INFO] [1796295926.851403769] [safety_watchdog_node]: stop command active (no path since start)
+[safety_watchdog_node-11] [INFO] [1796295928.977398035] [safety_watchdog_node]: stop command active (no path since start)
+[safety_watchdog_node-11] [INFO] [1796295931.001676615] [safety_watchdog_node]: stop command active (no path since start)
+[safety_watchdog_node-11] [INFO] [1796295933.080472969] [safety_watchdog_node]: stop command active (no path since start)
+[safety_watchdog_node-11] [INFO] [1796295935.153024899] [safety_watchdog_node]: stop command active (no path since start)
+[safety_watchdog_node-11] [INFO] [1796295937.209948759] [safety_watchdog_node]: stop command active (no path since start)
+[safety_watchdog_node-11] [INFO] [1796295939.293568573] [safety_watchdog_node]: stop command active (no path since start)
+[safety_watchdog_node-11] [INFO] [1796295941.402559334] [safety_watchdog_node]: stop command active (no path since start)
+[safety_watchdog_node-11] [INFO] [1796295943.451131120] [safety_watchdog_node]: stop command active (no path since start)
+[safety_watchdog_node-11] [INFO] [1796295945.517964952] [safety_watchdog_node]: stop command active (no path since start)
+[safety_watchdog_node-11] [INFO] [1796295947.596478317] [safety_watchdog_node]: stop command active (no path since start)
+[safety_watchdog_node-11] [INFO] [1796295949.605458813] [safety_watchdog_node]: stop command active (no path since start)
+[safety_watchdog_node-11] [INFO] [1796295951.622081058] [safety_watchdog_node]: stop command active (no path since start)
