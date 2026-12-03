@@ -93,6 +93,30 @@ real profile TF 正常配置对照 `/tmp/smoke_profile_merged.txt`：`3 PASS -> 
 
 **新增失败 = 0**。
 
+## 6b. 2026-12 复跑纠正（阶段 A，缺口分析 Phase 2）
+
+阶段 A 按缺口分析 §2.2 对当前 HEAD 做了一次干净的 `colcon test` 复跑，以 junit 文件为准重新核对本节数字。**旧数字保留不动，以下为留痕纠正**。
+
+- **复跑命令**：`colcon test --python-testing pytest --packages-skip zed_components zed_debug zed_description zed_msgs zed_ros2 zed_wrapper --event-handlers console_cohesion+`
+- **HEAD**：`ecf40d1`（父提交即缺口分析基线 `287563a`）
+- **运行时间**：2026-12-03 18:30:11–18:30:19（+08:00），机器 `lmr-virtual-machine`
+- **归档**：`docs/evidence/2026-12-03-ecf40d1/colcon-test/`（junit 按包子目录原样保留，附 `README.md` 与控制台日志）
+
+复跑纠正表（旧 → 新，均以 junit `tests/failures/errors/skipped` 属性为准）：
+
+| 套件 | 旧数字来源 | 本次复跑（junit） | junit 文件 |
+|---|---|---|---|
+| cone_mapping/test | 缺口分析锚点 #7 引 2026-10-30 旧日志记 12 passed；本节原记 33 passed | **33 collected / 33 passed / 0 failed** | `docs/evidence/2026-12-03-ecf40d1/colcon-test/cone_mapping/pytest.xml` |
+| yolo_cone_detection/test | 缺口分析锚点 #7 引旧日志记 0 个测试；本节原记 7 passed | **7 collected / 7 passed / 0 failed** | `docs/evidence/2026-12-03-ecf40d1/colcon-test/yolo_cone_detection/pytest.xml` |
+| planners/test | 本节原记 60 passed | **60 collected / 60 passed / 0 failed** | `docs/evidence/2026-12-03-ecf40d1/colcon-test/planners/pytest.xml` |
+| qutms_test_gui/test | 本节原记 2 failed / 1 passed | **3 collected / 2 failed / 1 passed**（相同用例，预存失败） | `docs/evidence/2026-12-03-ecf40d1/colcon-test/qutms_test_gui/pytest.xml` |
+
+结论：本次 junit 复跑与本节「治理后」数字**完全一致**，本节数字成立。缺口分析锚点 #7 中 cone_mapping「12」与 yolo「0」来自 2026-10-30 的陈旧 `log/latest_test`（当时用了默认的 `setuppy_test` 后端，导致 `collected 0` 或部分收集），与当前代码状态不符，已被本次复跑取代。
+
+两点留痕说明：
+1. **必须加 `--python-testing pytest`**：`colcon test` 默认后端为 `setuppy_test`（`python setup.py test` → unittest），在本仓库所有 `ament_python` 包上均收集 0 项，会产出全 0 的假象。本仓库测试均为 pytest 风格，不加该参数得到的数字不可信。
+2. `zed_*` 6 个包因本机无 ZED SDK 无法构建而跳过；GUI 的 2 failed 为缺口分析已记录的预存失败（断言硬编码 `/home/lmr/qutms_ws`），阶段 A 未修，留待负责人裁决。
+
 ## 6c. 二次核实更正记录（2026-11-02 晚）
 
 §5-1/§5-2 的初版结论基于"存在两个工作区副本"的错误前提（把符号链接当成了副本、

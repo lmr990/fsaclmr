@@ -1,0 +1,332 @@
+START 2026-12-03T18:30:11+08:00 HEAD=ecf40d1
+WARNING: Package name "QUTMS_Embedded_Common" does not follow the naming conventions. It should start with a lower case letter and only contain lower case letters, digits, underscores, and dashes.
+Starting >>> driverless_msgs
+Starting >>> QUTMS_Embedded_Common
+Starting >>> eufs_models
+Starting >>> eufs_config
+Starting >>> eufs_rqt
+Starting >>> eufs_tracks
+/home/lmr/.local/lib/python3.10/site-packages/setuptools/_distutils/dist.py:318: UserWarning: Unknown distribution option: 'tests_require'
+  warnings.warn(msg)
+/home/lmr/.local/lib/python3.10/site-packages/setuptools/_distutils/dist.py:318: UserWarning: Unknown distribution option: 'tests_require'
+  warnings.warn(msg)
+Finished <<< driverless_msgs [0.72s]
+Finished <<< QUTMS_Embedded_Common [0.70s]
+Finished <<< eufs_models [0.69s]
+Finished <<< eufs_config [0.68s]
+Starting >>> driverless_common
+Starting >>> eufs_plugins
+Starting >>> ground_plane_segmenter
+Starting >>> rviz_marker_plugins
+/home/lmr/.local/lib/python3.10/site-packages/setuptools/_distutils/dist.py:318: UserWarning: Unknown distribution option: 'tests_require'
+  warnings.warn(msg)
+--- output: eufs_rqt
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+cachedir: /home/lmr/qutms_ws 12.02/qutms_ws/build/eufs_rqt/.pytest_cache
+rootdir: /home/lmr/qutms_ws 12.02/qutms_ws/src/eufs_rqt
+plugins: ament-pep257-0.12.15, launch-testing-1.0.16, ament-copyright-0.12.15, ament-flake8-0.12.15, ament-lint-0.12.15, ament-xmllint-0.12.15, launch-testing-ros-0.19.14, cov-3.0.0, colcon-core-0.21.3
+collected 0 items
+
+- generated xml file: /home/lmr/qutms_ws 12.02/qutms_ws/build/eufs_rqt/pytest.xml -
+============================ no tests ran in 0.02s =============================
+---
+Finished <<< eufs_rqt [1.04s]
+Starting >>> nav_bringup
+Finished <<< rviz_marker_plugins [0.39s]
+Starting >>> pushcart_cmdvel_to_ackermann
+Finished <<< ground_plane_segmenter [0.42s]
+Finished <<< eufs_plugins [0.44s]
+Starting >>> eufs_racecar
+Starting >>> vehicle_urdf
+Finished <<< nav_bringup [0.12s]
+Starting >>> canbus
+/home/lmr/.local/lib/python3.10/site-packages/setuptools/_distutils/dist.py:318: UserWarning: Unknown distribution option: 'tests_require'
+  warnings.warn(msg)
+Finished <<< pushcart_cmdvel_to_ackermann [0.40s]
+Finished <<< vehicle_urdf [0.37s]
+Starting >>> rosbag_creator
+Starting >>> steering_actuator
+/home/lmr/.local/lib/python3.10/site-packages/setuptools/_distutils/dist.py:318: UserWarning: Unknown distribution option: 'tests_require'
+  warnings.warn(msg)
+--- output: driverless_common
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+cachedir: /home/lmr/qutms_ws 12.02/qutms_ws/build/driverless_common/.pytest_cache
+rootdir: /home/lmr/qutms_ws 12.02/qutms_ws/src/driverless_common
+plugins: ament-pep257-0.12.15, launch-testing-1.0.16, ament-copyright-0.12.15, ament-flake8-0.12.15, ament-lint-0.12.15, ament-xmllint-0.12.15, launch-testing-ros-0.19.14, cov-3.0.0, colcon-core-0.21.3
+collected 0 items
+
+- generated xml file: /home/lmr/qutms_ws 12.02/qutms_ws/build/driverless_common/pytest.xml -
+============================ no tests ran in 0.02s =============================
+---
+Finished <<< driverless_common [1.25s]
+--- output: eufs_tracks
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+cachedir: /home/lmr/qutms_ws 12.02/qutms_ws/build/eufs_tracks/.pytest_cache
+rootdir: /home/lmr/qutms_ws 12.02/qutms_ws/src/eufs_tracks
+plugins: ament-pep257-0.12.15, launch-testing-1.0.16, ament-copyright-0.12.15, ament-flake8-0.12.15, ament-lint-0.12.15, ament-xmllint-0.12.15, launch-testing-ros-0.19.14, cov-3.0.0, colcon-core-0.21.3
+collected 0 items
+
+- generated xml file: /home/lmr/qutms_ws 12.02/qutms_ws/build/eufs_tracks/pytest.xml -
+============================ no tests ran in 0.60s =============================
+---
+Finished <<< eufs_tracks [1.91s]
+Starting >>> controllers
+Starting >>> lidar_pipeline
+Finished <<< canbus [0.78s]
+Starting >>> velocity_controller
+/home/lmr/.local/lib/python3.10/site-packages/setuptools/_distutils/dist.py:318: UserWarning: Unknown distribution option: 'tests_require'
+  warnings.warn(msg)
+/home/lmr/.local/lib/python3.10/site-packages/setuptools/_distutils/dist.py:318: UserWarning: Unknown distribution option: 'tests_require'
+  warnings.warn(msg)
+--- output: eufs_racecar
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+cachedir: /home/lmr/qutms_ws 12.02/qutms_ws/build/eufs_racecar/.pytest_cache
+rootdir: /home/lmr/qutms_ws 12.02/qutms_ws/src/eufs_racecar
+plugins: ament-pep257-0.12.15, launch-testing-1.0.16, ament-copyright-0.12.15, ament-flake8-0.12.15, ament-lint-0.12.15, ament-xmllint-0.12.15, launch-testing-ros-0.19.14, cov-3.0.0, colcon-core-0.21.3
+collected 0 items
+
+- generated xml file: /home/lmr/qutms_ws 12.02/qutms_ws/build/eufs_racecar/pytest.xml -
+============================ no tests ran in 0.02s =============================
+---
+Finished <<< eufs_racecar [1.46s]
+--- output: rosbag_creator
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+cachedir: /home/lmr/qutms_ws 12.02/qutms_ws/build/rosbag_creator/.pytest_cache
+rootdir: /home/lmr/qutms_ws 12.02/qutms_ws/src/rosbag_creator
+plugins: ament-pep257-0.12.15, launch-testing-1.0.16, ament-copyright-0.12.15, ament-flake8-0.12.15, ament-lint-0.12.15, ament-xmllint-0.12.15, launch-testing-ros-0.19.14, cov-3.0.0, colcon-core-0.21.3
+collected 0 items
+
+- generated xml file: /home/lmr/qutms_ws 12.02/qutms_ws/build/rosbag_creator/pytest.xml -
+============================ no tests ran in 0.01s =============================
+---
+Finished <<< rosbag_creator [1.07s]
+Starting >>> planners
+Starting >>> slam_gridmap
+Finished <<< steering_actuator [1.08s]
+Starting >>> yolo_cone_detection
+/home/lmr/.local/lib/python3.10/site-packages/setuptools/_distutils/dist.py:318: UserWarning: Unknown distribution option: 'tests_require'
+  warnings.warn(msg)
+/home/lmr/.local/lib/python3.10/site-packages/setuptools/_distutils/dist.py:318: UserWarning: Unknown distribution option: 'tests_require'
+  warnings.warn(msg)
+--- output: controllers
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+cachedir: /home/lmr/qutms_ws 12.02/qutms_ws/build/controllers/.pytest_cache
+rootdir: /home/lmr/qutms_ws 12.02/qutms_ws/src/controllers
+plugins: ament-pep257-0.12.15, launch-testing-1.0.16, ament-copyright-0.12.15, ament-flake8-0.12.15, ament-lint-0.12.15, ament-xmllint-0.12.15, launch-testing-ros-0.19.14, cov-3.0.0, colcon-core-0.21.3
+collected 0 items
+
+- generated xml file: /home/lmr/qutms_ws 12.02/qutms_ws/build/controllers/pytest.xml -
+============================ no tests ran in 0.01s =============================
+---
+Finished <<< controllers [1.31s]
+--- output: lidar_pipeline
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+cachedir: /home/lmr/qutms_ws 12.02/qutms_ws/build/lidar_pipeline/.pytest_cache
+rootdir: /home/lmr/qutms_ws 12.02/qutms_ws/src/lidar_pipeline
+plugins: ament-pep257-0.12.15, launch-testing-1.0.16, ament-copyright-0.12.15, ament-flake8-0.12.15, ament-lint-0.12.15, ament-xmllint-0.12.15, launch-testing-ros-0.19.14, cov-3.0.0, colcon-core-0.21.3
+collected 0 items
+
+- generated xml file: /home/lmr/qutms_ws 12.02/qutms_ws/build/lidar_pipeline/pytest.xml -
+============================ no tests ran in 0.01s =============================
+---
+Finished <<< lidar_pipeline [1.31s]
+/home/lmr/.local/lib/python3.10/site-packages/setuptools/_distutils/dist.py:318: UserWarning: Unknown distribution option: 'tests_require'
+  warnings.warn(msg)
+Finished <<< velocity_controller [1.59s]
+Starting >>> eufs_launcher
+Starting >>> perception_bringup
+Starting >>> telem_bringup
+/home/lmr/.local/lib/python3.10/site-packages/setuptools/_distutils/dist.py:318: UserWarning: Unknown distribution option: 'tests_require'
+  warnings.warn(msg)
+--- output: slam_gridmap
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+cachedir: /home/lmr/qutms_ws 12.02/qutms_ws/build/slam_gridmap/.pytest_cache
+rootdir: /home/lmr/qutms_ws 12.02/qutms_ws/src/slam_gridmap
+plugins: ament-pep257-0.12.15, launch-testing-1.0.16, ament-copyright-0.12.15, ament-flake8-0.12.15, ament-lint-0.12.15, ament-xmllint-0.12.15, launch-testing-ros-0.19.14, cov-3.0.0, colcon-core-0.21.3
+collected 0 items
+
+- generated xml file: /home/lmr/qutms_ws 12.02/qutms_ws/build/slam_gridmap/pytest.xml -
+============================ no tests ran in 0.01s =============================
+---
+Finished <<< slam_gridmap [1.33s]
+Starting >>> qutms_test_gui
+--- output: yolo_cone_detection
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+cachedir: /home/lmr/qutms_ws 12.02/qutms_ws/build/yolo_cone_detection/.pytest_cache
+rootdir: /home/lmr/qutms_ws 12.02/qutms_ws/src/yolo_cone_detection
+plugins: ament-pep257-0.12.15, launch-testing-1.0.16, ament-copyright-0.12.15, ament-flake8-0.12.15, ament-lint-0.12.15, ament-xmllint-0.12.15, launch-testing-ros-0.19.14, cov-3.0.0, colcon-core-0.21.3
+collected 7 items
+
+test/test_size_gate.py .......                                           [100%]
+
+- generated xml file: /home/lmr/qutms_ws 12.02/qutms_ws/build/yolo_cone_detection/pytest.xml -
+============================== 7 passed in 0.06s ===============================
+---
+Finished <<< yolo_cone_detection [1.67s]
+Finished <<< telem_bringup [0.70s]
+Finished <<< perception_bringup [0.72s]
+Starting >>> system_smoke
+Starting >>> urinay
+Starting >>> cone_mapping
+--- output: eufs_launcher
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+cachedir: /home/lmr/qutms_ws 12.02/qutms_ws/build/eufs_launcher/.pytest_cache
+rootdir: /home/lmr/qutms_ws 12.02/qutms_ws/src/eufs_launcher
+plugins: ament-pep257-0.12.15, launch-testing-1.0.16, ament-copyright-0.12.15, ament-flake8-0.12.15, ament-lint-0.12.15, ament-xmllint-0.12.15, launch-testing-ros-0.19.14, cov-3.0.0, colcon-core-0.21.3
+collected 0 items
+
+- generated xml file: /home/lmr/qutms_ws 12.02/qutms_ws/build/eufs_launcher/pytest.xml -
+============================ no tests ran in 0.02s =============================
+---
+Finished <<< eufs_launcher [1.15s]
+/home/lmr/.local/lib/python3.10/site-packages/setuptools/_distutils/dist.py:318: UserWarning: Unknown distribution option: 'tests_require'
+  warnings.warn(msg)
+Starting >>> terminal_control
+Finished <<< urinay [0.78s]
+Starting >>> qutms_eufs_bridge
+--- output: qutms_test_gui
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+cachedir: /home/lmr/qutms_ws 12.02/qutms_ws/build/qutms_test_gui/.pytest_cache
+rootdir: /home/lmr/qutms_ws 12.02/qutms_ws/src/qutms_test_gui
+plugins: ament-pep257-0.12.15, launch-testing-1.0.16, ament-copyright-0.12.15, ament-flake8-0.12.15, ament-lint-0.12.15, ament-xmllint-0.12.15, launch-testing-ros-0.19.14, cov-3.0.0, colcon-core-0.21.3
+collected 3 items
+
+test/test_process_manager_pythonpath.py FF.                              [100%]
+
+=================================== FAILURES ===================================
+_____ TestRefreshWorkspacePythonpath.test_missing_package_paths_are_added ______
+/home/lmr/qutms_ws/src/qutms_test_gui/test/test_process_manager_pythonpath.py:72: in test_missing_package_paths_are_added
+    ???
+/home/lmr/qutms_ws/src/qutms_test_gui/test/test_process_manager_pythonpath.py:30: in _yolo_paths
+    ???
+/home/lmr/qutms_ws/src/qutms_test_gui/test/test_process_manager_pythonpath.py:30: in <listcomp>
+    ???
+E   TypeError: replace() argument 2 must be str, not None
+----------------------------- Captured stderr call -----------------------------
+2026-12-03 18:30:17,335 [WARNING] qutms_test_gui.process_manager: Cannot create space-free alias /home/lmr/qutms_ws_12.02/qutms_ws: [Errno 2] No such file or directory: '/home/lmr/qutms_ws 12.02/qutms_ws' -> '/home/lmr/qutms_ws_12.02/qutms_ws'
+2026-12-03 18:30:17,342 [WARNING] qutms_test_gui.process_manager: Cannot create space-free alias /home/lmr/qutms_ws_12.02/qutms_ws: [Errno 2] No such file or directory: '/home/lmr/qutms_ws 12.02/qutms_ws' -> '/home/lmr/qutms_ws_12.02/qutms_ws'
+2026-12-03 18:30:17,347 [INFO] qutms_test_gui.process_manager: Refreshed PYTHONPATH with 1 workspace path(s): yolo_cone_detection
+2026-12-03 18:30:17,347 [WARNING] qutms_test_gui.process_manager: Cannot create space-free alias /home/lmr/qutms_ws_12.02/qutms_ws: [Errno 2] No such file or directory: '/home/lmr/qutms_ws 12.02/qutms_ws' -> '/home/lmr/qutms_ws_12.02/qutms_ws'
+_____ TestRefreshWorkspacePythonpath.test_workspace_paths_shadow_underlay ______
+/home/lmr/qutms_ws/src/qutms_test_gui/test/test_process_manager_pythonpath.py:85: in test_workspace_paths_shadow_underlay
+    ???
+/home/lmr/qutms_ws/src/qutms_test_gui/test/test_process_manager_pythonpath.py:30: in _yolo_paths
+    ???
+/home/lmr/qutms_ws/src/qutms_test_gui/test/test_process_manager_pythonpath.py:30: in <listcomp>
+    ???
+E   TypeError: replace() argument 2 must be str, not None
+----------------------------- Captured stderr call -----------------------------
+2026-12-03 18:30:17,391 [WARNING] qutms_test_gui.process_manager: Cannot create space-free alias /home/lmr/qutms_ws_12.02/qutms_ws: [Errno 2] No such file or directory: '/home/lmr/qutms_ws 12.02/qutms_ws' -> '/home/lmr/qutms_ws_12.02/qutms_ws'
+2026-12-03 18:30:17,398 [WARNING] qutms_test_gui.process_manager: Cannot create space-free alias /home/lmr/qutms_ws_12.02/qutms_ws: [Errno 2] No such file or directory: '/home/lmr/qutms_ws 12.02/qutms_ws' -> '/home/lmr/qutms_ws_12.02/qutms_ws'
+2026-12-03 18:30:17,403 [INFO] qutms_test_gui.process_manager: Refreshed PYTHONPATH with 1 workspace path(s): yolo_cone_detection
+2026-12-03 18:30:17,403 [WARNING] qutms_test_gui.process_manager: Cannot create space-free alias /home/lmr/qutms_ws_12.02/qutms_ws: [Errno 2] No such file or directory: '/home/lmr/qutms_ws 12.02/qutms_ws' -> '/home/lmr/qutms_ws_12.02/qutms_ws'
+- generated xml file: /home/lmr/qutms_ws 12.02/qutms_ws/build/qutms_test_gui/pytest.xml -
+=========================== short test summary info ============================
+FAILED test/test_process_manager_pythonpath.py::TestRefreshWorkspacePythonpath::test_missing_package_paths_are_added
+FAILED test/test_process_manager_pythonpath.py::TestRefreshWorkspacePythonpath::test_workspace_paths_shadow_underlay
+========================= 2 failed, 1 passed in 0.30s ==========================
+---
+Finished <<< qutms_test_gui [1.18s]	[ with test failures ]
+/home/lmr/.local/lib/python3.10/site-packages/setuptools/_distutils/dist.py:318: UserWarning: Unknown distribution option: 'tests_require'
+  warnings.warn(msg)
+--- output: system_smoke
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+cachedir: /home/lmr/qutms_ws 12.02/qutms_ws/build/system_smoke/.pytest_cache
+rootdir: /home/lmr/qutms_ws 12.02/qutms_ws/src/system_smoke
+plugins: ament-pep257-0.12.15, launch-testing-1.0.16, ament-copyright-0.12.15, ament-flake8-0.12.15, ament-lint-0.12.15, ament-xmllint-0.12.15, launch-testing-ros-0.19.14, cov-3.0.0, colcon-core-0.21.3
+collected 0 items
+
+- generated xml file: /home/lmr/qutms_ws 12.02/qutms_ws/build/system_smoke/pytest.xml -
+============================ no tests ran in 0.01s =============================
+---
+Finished <<< system_smoke [1.13s]
+--- output: planners
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+cachedir: /home/lmr/qutms_ws 12.02/qutms_ws/build/planners/.pytest_cache
+rootdir: /home/lmr/qutms_ws 12.02/qutms_ws/src/planners
+plugins: ament-pep257-0.12.15, launch-testing-1.0.16, ament-copyright-0.12.15, ament-flake8-0.12.15, ament-lint-0.12.15, ament-xmllint-0.12.15, launch-testing-ros-0.19.14, cov-3.0.0, colcon-core-0.21.3
+collected 60 items
+
+test/test_cone_id_mapper.py ........                                     [ 13%]
+test/test_planner_arbiter.py .............                               [ 35%]
+test/test_skidpad_fitting.py .......                                     [ 46%]
+test/test_skidpad_geometry.py .......                                    [ 58%]
+test/test_skidpad_progress.py ...                                        [ 63%]
+test/test_speed_profile.py ...........                                   [ 81%]
+test/test_urinay_path_bridge.py ...........                              [100%]
+
+- generated xml file: /home/lmr/qutms_ws 12.02/qutms_ws/build/planners/pytest.xml -
+============================== 60 passed in 1.89s ==============================
+---
+Finished <<< planners [3.14s]
+--- output: cone_mapping
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+cachedir: /home/lmr/qutms_ws 12.02/qutms_ws/build/cone_mapping/.pytest_cache
+rootdir: /home/lmr/qutms_ws 12.02/qutms_ws/src/cone_mapping
+plugins: ament-pep257-0.12.15, launch-testing-1.0.16, ament-copyright-0.12.15, ament-flake8-0.12.15, ament-lint-0.12.15, ament-xmllint-0.12.15, launch-testing-ros-0.19.14, cov-3.0.0, colcon-core-0.21.3
+collected 33 items
+
+test/test_cone_mapper.py .................................               [100%]
+
+- generated xml file: /home/lmr/qutms_ws 12.02/qutms_ws/build/cone_mapping/pytest.xml -
+============================== 33 passed in 0.12s ==============================
+---
+Finished <<< cone_mapping [1.41s]
+Starting >>> vehicle_bringup
+/home/lmr/.local/lib/python3.10/site-packages/setuptools/_distutils/dist.py:318: UserWarning: Unknown distribution option: 'tests_require'
+  warnings.warn(msg)
+--- output: terminal_control
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+cachedir: /home/lmr/qutms_ws 12.02/qutms_ws/build/terminal_control/.pytest_cache
+rootdir: /home/lmr/qutms_ws 12.02/qutms_ws/src/terminal_control
+plugins: ament-pep257-0.12.15, launch-testing-1.0.16, ament-copyright-0.12.15, ament-flake8-0.12.15, ament-lint-0.12.15, ament-xmllint-0.12.15, launch-testing-ros-0.19.14, cov-3.0.0, colcon-core-0.21.3
+collected 0 items
+
+- generated xml file: /home/lmr/qutms_ws 12.02/qutms_ws/build/terminal_control/pytest.xml -
+============================ no tests ran in 0.02s =============================
+---
+Finished <<< terminal_control [1.03s]
+--- output: qutms_eufs_bridge
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+cachedir: /home/lmr/qutms_ws 12.02/qutms_ws/build/qutms_eufs_bridge/.pytest_cache
+rootdir: /home/lmr/qutms_ws 12.02/qutms_ws/src/qutms_eufs_bridge
+plugins: ament-pep257-0.12.15, launch-testing-1.0.16, ament-copyright-0.12.15, ament-flake8-0.12.15, ament-lint-0.12.15, ament-xmllint-0.12.15, launch-testing-ros-0.19.14, cov-3.0.0, colcon-core-0.21.3
+collected 0 items
+
+- generated xml file: /home/lmr/qutms_ws 12.02/qutms_ws/build/qutms_eufs_bridge/pytest.xml -
+============================ no tests ran in 0.01s =============================
+---
+Finished <<< qutms_eufs_bridge [1.13s]
+--- output: vehicle_bringup
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+cachedir: /home/lmr/qutms_ws 12.02/qutms_ws/build/vehicle_bringup/.pytest_cache
+rootdir: /home/lmr/qutms_ws 12.02/qutms_ws/src/vehicle_bringup
+plugins: ament-pep257-0.12.15, launch-testing-1.0.16, ament-copyright-0.12.15, ament-flake8-0.12.15, ament-lint-0.12.15, ament-xmllint-0.12.15, launch-testing-ros-0.19.14, cov-3.0.0, colcon-core-0.21.3
+collected 0 items
+
+- generated xml file: /home/lmr/qutms_ws 12.02/qutms_ws/build/vehicle_bringup/pytest.xml -
+============================ no tests ran in 0.03s =============================
+---
+Finished <<< vehicle_bringup [0.98s]
+
+Summary: 33 packages finished [7.22s]
+  1 package had test failures: qutms_test_gui
+EXIT=0 END=2026-12-03T18:30:19+08:00
+DONE_MARKER
