@@ -206,7 +206,7 @@ source install/setup.bash
 > ```
 > 如果不需要 CAN 总线功能，可以跳过：
 > ```bash
-> colcon build --packages-skip QUTMS_Embedded_Common canbus steering_actuator state_control
+> colcon build --packages-skip QUTMS_Embedded_Common canbus steering_actuator
 > ```
 
 ## 6. 控制闭环数据流

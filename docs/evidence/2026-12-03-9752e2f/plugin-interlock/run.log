@@ -1,0 +1,16 @@
+=== launch eufs simulation only (DOMAIN=49) ===
+launch pid=131910
+ready after 3s
+=== run probe ===
+[probe] waiting for /vehicle/velocity publisher ...
+[probe] driving 0.5 m/s for 4.0s ...
+[probe] peak |velocity| while driving = 0.702 m/s
+[probe] STOPPING command stream ...
+[probe] mean |velocity| over last samples after stop = 0.087 m/s
+[probe] last 10 |velocity| samples: 0.144, 0.149, 0.108, 0.155, 0.007, 0.020, 0.116, 0.066, 0.009, 0.013
+[probe] moved=True (peak 0.702 > 0.15)  stopped=True (final 0.087 < 0.150)
+[PASS] plugin command-timeout interlock: car reached commanded speed, then after the command stream went stale the velocity decayed toward zero and was NOT latched at the last command.
+probe_exit=0
+log/run_plugin_interlock_check.sh: 第 32 行： 131910 已杀死               ros2 launch eufs_launcher simulation.launch.py track:=small_oval gazebo_gui:=false rviz:=false enable_camera:=false enable_lidar:=false enable_laserscan:=false rqt:=false > log/minimal_launch.log 2>&1
+DONE probe_exit=0
+RUNNER_DONE
