@@ -18,7 +18,7 @@ liveness:
   - {topic: /slam/cone_detection, msg_type: driverless_msgs/msg/ConeDetectionStamped, frames: [track]}
   - {topic: /mapping/cone_map, msg_type: driverless_msgs/msg/ConeDetectionStamped, frames: [track]}
   - {topic: /planning/path_with_speeds, msg_type: driverless_msgs/msg/PathWithSpeeds, frames: [track]}
-  - {topic: /control/driving_command, msg_type: driverless_msgs/msg/AckermannDriveStamped, frames: [base_link, track]}
+  - {topic: /control/driving_command, msg_type: ackermann_msgs/msg/AckermannDriveStamped, frames: [base_link, track]}
 
 qos_topics:
   - /slam/cone_detection

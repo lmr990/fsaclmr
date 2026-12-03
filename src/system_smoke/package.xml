@@ -2,7 +2,7 @@
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
   <name>system_smoke</name>
-  <version>1.0.0</name>
+  <version>1.0.0</version>
   <description>External integration smoke checker for the driverless chain seams (governance phase 2)</description>
   <maintainer email="team@qutmotorsport.com">driverless</maintainer>
   <license>MIT</license>
@@ -13,6 +13,8 @@
   <exec_depend>driverless_msgs</exec_depend>
   <exec_depend>rosidl_runtime_py</exec_depend>
   <exec_depend>python3-yaml</exec_depend>
+
+  <test_depend>python3-pytest</test_depend>
 
   <export>
     <build_type>ament_python</build_type>
