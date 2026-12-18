@@ -4,7 +4,7 @@
     <name>yolo_cone_detection</name>
     <version>1.0.0</version>
     <description>YOLO-based cone detection node for FSAC autonomous racecar (TCone-YOLO).</description>
-    <maintainer email="team@qutmotorsport.com">QUTMS</maintainer>
+    <maintainer email="team@lmr.edu.cn">LMR</maintainer>>
     <license>MIT</license>
 
     <depend>rclpy</depend>

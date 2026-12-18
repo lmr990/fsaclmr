@@ -14,13 +14,13 @@ find_package(rclcpp_components REQUIRED)
 
 include_directories(
   include
-  ${CMAKE_CURRENT_SOURCE_DIR}/../QUTMS_Embedded_Common/include/
+  ${CMAKE_CURRENT_SOURCE_DIR}/../CQUT_Embedded_Common/include/
   ${CMAKE_CURRENT_SOURCE_DIR}/../driverless_common/include
 )
 
 set (SOURCES
-  ${CMAKE_CURRENT_SOURCE_DIR}/../QUTMS_Embedded_Common/src/canopen.cpp
-  ${CMAKE_CURRENT_SOURCE_DIR}/../QUTMS_Embedded_Common/src/can_interface.cpp
+  ${CMAKE_CURRENT_SOURCE_DIR}/../CQUT_Embedded_Common/src/canopen.cpp
+  ${CMAKE_CURRENT_SOURCE_DIR}/../CQUT_Embedded_Common/src/can_interface.cpp
 )
 
 # ROS 2 components

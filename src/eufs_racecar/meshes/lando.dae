@@ -84,7 +84,7 @@
               <color sid="emission">0 0 0 1</color>
             </emission>
             <diffuse>
-              <color sid="diffuse">0.8000001 0.177733 0.01943374 1</color>
+              <color sid="diffuse">0.02 0.02 0.02 1</color>
             </diffuse>
             <index_of_refraction>
               <float sid="ior">1.45</float>

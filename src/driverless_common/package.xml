@@ -3,8 +3,8 @@
 <package format="3">
     <name>driverless_common</name>
     <version>0.0.0</version>
-    <description>QUTMS Driverless common Python modules</description>
-    <maintainer email="team@qutmotorsport.com">Alastair Bradford</maintainer>
+    <description>LMR Driverless common Python modules</description>
+    <maintainer email="team@lmr.edu.cn">Alastair Bradford</maintainer>
     <license>MIT</license>
 
     <!-- Messages -->

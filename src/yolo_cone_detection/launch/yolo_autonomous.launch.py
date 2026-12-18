@@ -92,17 +92,16 @@ def generate_launch_description():
         ],
     )
 
-    # ---- Planner (FaSTTUBe boundary extraction + midline + speed profile) ----
-    # selected with the `planner` launch argument: urinay (default) or ft
+    # ---- Planner: fsd_path_planner (FaSTTUBe competition-grade, virtual cone fallback) ----
     planner_node = Node(
         package="planners",
-        executable="ft_planner_node",
-        name="ft_planner_node",
+        executable="fsd_path_planner_node",
+        name="fsd_path_planner_node",
         output="screen",
         condition=IfCondition(use_ft),
         parameters=[
-            os.path.join(get_package_share_path("planners"), "config", "ft_planner.yaml"),
             {"use_sim_time": use_sim_time},
+            {"mission": "trackdrive"},
         ],
     )
 

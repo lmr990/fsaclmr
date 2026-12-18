@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>zed_sdk_perception</name>
+  <version>0.1.0</version>
+  <description>
+    C++ perception node that holds a ZED SDK handle directly (sl::Camera),
+    runs YOLO TensorRT inference on a dedicated bare thread clocked by
+    zed.grab(), fuses 2D boxes into the ZED SDK for stereo 3D triangulation
+    + EKF temporal tracking, and publishes driverless_msgs/ConeDetectionStamped.
+
+    This is the real-vehicle backend; the Python node_yolo_detector remains
+    the Gazebo-simulation backend. Switch via launch arg perception_backend.
+  </description>
+  <maintainer email="driverless@todo.todo">cqut</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <depend>sensor_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>driverless_msgs</depend>
+  <depend>cv_bridge</depend>
+  <depend>image_transport</depend>
+  <depend>OpenCV</depend>
+
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

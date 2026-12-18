@@ -12,23 +12,23 @@ find_package(rclcpp_components REQUIRED)
 find_package(geometry_msgs REQUIRED)
 find_package(std_msgs REQUIRED)
 
-add_compile_definitions(QUTMS_CAN_VESC)
-add_compile_definitions(QUTMS_CAN_VCU)
-add_compile_definitions(QUTMS_CAN_RES)
-add_compile_definitions(QUTMS_CAN_SW)
-add_compile_definitions(QUTMS_CAN_EBS)
+add_compile_definitions(CQUT_CAN_VESC)
+add_compile_definitions(CQUT_CAN_VCU)
+add_compile_definitions(CQUT_CAN_RES)
+add_compile_definitions(CQUT_CAN_SW)
+add_compile_definitions(CQUT_CAN_EBS)
 
 include_directories(
   include
-  ${CMAKE_CURRENT_SOURCE_DIR}/../QUTMS_Embedded_Common/include/
+  ${CMAKE_CURRENT_SOURCE_DIR}/../CQUT_Embedded_Common/include/
   ${CMAKE_CURRENT_SOURCE_DIR}/../driverless_common/include
 )
 
 set (SOURCES
   src/SocketCAN.cpp
-  ${CMAKE_CURRENT_SOURCE_DIR}/../QUTMS_Embedded_Common/src/CAN_VCU.c
-  ${CMAKE_CURRENT_SOURCE_DIR}/../QUTMS_Embedded_Common/src/CAN_VESC.c
-  ${CMAKE_CURRENT_SOURCE_DIR}/../QUTMS_Embedded_Common/src/can_interface.cpp
+  ${CMAKE_CURRENT_SOURCE_DIR}/../CQUT_Embedded_Common/src/CAN_VCU.c
+  ${CMAKE_CURRENT_SOURCE_DIR}/../CQUT_Embedded_Common/src/CAN_VESC.c
+  ${CMAKE_CURRENT_SOURCE_DIR}/../CQUT_Embedded_Common/src/can_interface.cpp
 )
 
 SET_SOURCE_FILES_PROPERTIES(${SOURCES} PROPERTIES LANGUAGE CXX )

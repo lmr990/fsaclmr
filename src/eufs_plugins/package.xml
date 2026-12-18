@@ -3,11 +3,11 @@
 <package format="3">
   <name>eufs_plugins</name>
   <version>2.0.0</version>
-  <description>Gazebo plugins for eufs_sim with QUTMS stack</description>
+  <description>Gazebo plugins for eufs_sim with LMR stack</description>
 
   <author email="cambobmat@icloud.com">Cameron Matthew</author>
   <author email="siliconlad@protonmail.com">Angus Stewart</author>
-  <maintainer email="team@qutmotorsport.com">Alastair Bradford</maintainer>
+  <maintainer email="team@lmr.edu.cn">Alastair Bradford</maintainer>
 
   <license>MIT</license>
 

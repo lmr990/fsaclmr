@@ -21,7 +21,7 @@
   </material>
 
   <material name="orange">
-    <color rgba="0.88 0.36 0.035 1"/>
+    <color rgba="0.02 0.02 0.02 1"/>
   </material>
 
   <!-- Vehicle include -->

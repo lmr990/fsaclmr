@@ -55,16 +55,16 @@ def _range_std_for(z: float) -> float:
 def resolve_tcone_root(configured: str) -> Path:
     """Locate the TCone-YOLO repository without hard-coding one workspace copy.
 
-    Order: explicit parameter -> QUTMS_TCONE_YOLO_PATH -> any
+    Order: explicit parameter -> CQUT_TCONE_YOLO_PATH -> any
     ``src/TCone-YOLO-main`` above the current working directory or this file
-    (covers a workspace snapshot such as ``qutms_ws (1)``) -> ~/qutms_ws/src.
+    (covers a workspace snapshot such as ``cqut_ws (1)``) -> ~/cqut_ws/src.
     Workspace-relative candidates come first so a copy of the workspace does
     not silently use another copy's repository.
     """
     candidates = []
     if configured:
         candidates.append(Path(configured).expanduser())
-    env_path = os.environ.get("QUTMS_TCONE_YOLO_PATH")
+    env_path = os.environ.get("CQUT_TCONE_YOLO_PATH")
     if env_path:
         candidates.append(Path(env_path).expanduser())
 
@@ -72,15 +72,15 @@ def resolve_tcone_root(configured: str) -> Path:
         for ancestor in [base, *base.parents]:
             candidates.append(ancestor / "src" / "TCone-YOLO-main")
 
-    candidates.append(Path.home() / "qutms_ws" / "src" / "TCone-YOLO-main")
+    candidates.append(Path.home() / "cqut_ws" / "src" / "TCone-YOLO-main")
 
     for candidate in candidates:
         if candidate.is_dir():
             return candidate.resolve()
     raise FileNotFoundError(
         "TCone-YOLO repository not found. Set the tcone_yolo_path parameter, "
-        "the QUTMS_TCONE_YOLO_PATH environment variable, or place it at "
-        "~/qutms_ws/src/TCone-YOLO-main. Tried: "
+        "LMR_TCONE_YOLO_PATH environment variable, or place it at "
+        "~/cqut_ws/src/TCone-YOLO-main. Tried: "
         + ", ".join(str(c) for c in candidates)
     )
 
@@ -136,7 +136,7 @@ class YoloDetectorNode(Node):
         self.declare_parameter("camera_info_topic", "/zed2i/zed_node/rgb/camera_info")
         self.declare_parameter("publish_topic", "slam/cone_detection")
         # Debug image with the raw 2D boxes for GUI/rqt debugging.
-        self.declare_parameter("publish_annotated", False)
+        self.declare_parameter("publish_annotated", True)
         self.declare_parameter("annotated_topic", "/yolo/annotated_image")
         # Timer period ceiling for the detection rate [s]. The timer always
         # processes the newest frame and self-paces if inference is slower.

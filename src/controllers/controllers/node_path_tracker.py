@@ -68,6 +68,10 @@ class PathTracker(Node):
 
         # vehicle model
         self.declare_parameter("wheelbase", 1.580)  # [m] single source: eufs_racecar/urdf/wheels.urdf.xacro
+        # Delay compensation: time for a steering command to physically take effect.
+        # Covers ROS2 publish -> plugin input -> actuator response latency.
+        # Default 0.15 s matches PFPP benchmark (3 steps @ 20 Hz).
+        self.declare_parameter("delay_tau_sec", 0.15)
 
         # steering
         # The EUFS plugin maps a 90 deg command onto the physical steering lock
@@ -99,6 +103,7 @@ class PathTracker(Node):
         self.max_lookahead = float(g("max_lookahead"))
         self.closed_gap_tol = float(g("closed_path_gap_tol"))
         self.wheelbase = float(g("wheelbase"))
+        self.delay_tau = float(g("delay_tau_sec"))
         self.steer_cmd_gain = float(g("steer_cmd_gain"))
         self.max_cmd_deg = float(g("max_steering_cmd_deg"))
         self.max_steer_rad = math.radians(self.max_cmd_deg / self.steer_cmd_gain)
@@ -223,6 +228,14 @@ class PathTracker(Node):
         x = tf.transform.translation.x
         y = tf.transform.translation.y
         heading = yaw(tf.transform.rotation)
+
+        # NOTE: bicycle-model pose prediction was tried and rolled back — it
+        # made the car drift OFF the path (outer side of the corner). The
+        # prediction used self.last_cmd_rad (last *command*) as the steer
+        # input, but that is already limited/rate-clamped and lags the real
+        # wheel angle by one cycle; integrating with the wrong angle added a
+        # spurious heading offset that pushed the car outward. delay_tau_sec
+        # is left as a parameter (0 = off) for future experiments.
 
         # nearest path point
         points = self.path_points

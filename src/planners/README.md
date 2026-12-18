@@ -1,6 +1,6 @@
 # planners
 
-Path-planning nodes for the QUTMS / EUFS stack.
+Path-planning nodes for LMR / EUFS stack.
 
 | Node | Purpose |
 |---|---|
@@ -39,7 +39,7 @@ cross. `planner:=skidpad` uses a dedicated mode instead:
 Simulation (EUFS `skidpad` track, GT cone map for perception isolation):
 
 ```bash
-ros2 launch qutms_eufs_bridge yolo_autonomous_loop.launch.py \
+ros2 launch cqut_eufs_bridge yolo_autonomous_loop.launch.py \
   track:=skidpad planner:=skidpad \
   skidpad_cone_map_topic:=/ground_truth/global_map \
   gazebo_gui:=false rviz:=false use_sim_time:=true \

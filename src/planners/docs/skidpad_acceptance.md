@@ -28,9 +28,9 @@ a989ef9  skidpad: phase3 planner node + progress window + tests
 
 - **planners**: `skidpad_geometry.py`, `skidpad_fitting.py`, `skidpad_progress.py`, `node_skidpad_planner.py`, `config/skidpad.yaml`, tests, this report + screenshot.
 - **yolo_cone_detection**: `yolo_autonomous.launch.py` adds `planner:=skidpad`, skidpad cone-map/heading args, `path_tracker_ff_gain`.
-- **qutms_eufs_bridge**: passes skidpad args and `rviz` through the one-command sim launch.
+- **cqut_eufs_bridge**: passes skidpad args and `rviz` through the one-command sim launch.
 - **vehicle_bringup**: `node_skidpad_handler.py`, `node_skidpad_watcher.py`, `mission_launch/skidpad.launch.py`, mission/supervisor wiring (`skidpad_mission` selects `launch/skidpad` in the TRACKDRIVE slot).
-- **qutms_test_gui**: planner selector includes Skidpad; selecting the skidpad track forces `planner:=skidpad` and `path_tracker_ff_gain:=0.0`.
+- **cqut_test_gui**: planner selector includes Skidpad; selecting the skidpad track forces `planner:=skidpad` and `path_tracker_ff_gain:=0.0`.
 
 ## Unit tests
 
@@ -71,7 +71,7 @@ Geometry notes: GT fit centres `(14.40,-9.25)/(14.40,9.25)`; YOLO fit
 ### Round 1 command (GT, perception isolated)
 
 ```bash
-ros2 launch qutms_eufs_bridge yolo_autonomous_loop.launch.py \
+ros2 launch cqut_eufs_bridge yolo_autonomous_loop.launch.py \
   track:=skidpad planner:=skidpad \
   skidpad_cone_map_topic:=/ground_truth/global_map \
   gazebo_gui:=false rviz:=false use_sim_time:=true \
@@ -89,7 +89,7 @@ used the mapping warm-up, now automated:
 
 ```bash
 # terminal 1: sim (the launch guard forces planner:=skidpad on this track)
-ros2 launch qutms_eufs_bridge yolo_autonomous_loop.launch.py \
+ros2 launch cqut_eufs_bridge yolo_autonomous_loop.launch.py \
   track:=skidpad gazebo_gui:=false rviz:=false use_sim_time:=true
 
 # terminal 2: one-command warm-up + handover (also automatic from the GUI)

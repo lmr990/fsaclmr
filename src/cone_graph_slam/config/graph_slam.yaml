@@ -1,0 +1,27 @@
+cone_graph_slam_node:
+  ros__parameters:
+    # ---- 输入 ----
+    cone_map_topic: /mapping/cone_map
+    odom_topic: /ground_truth/odom   # sim 用 /ground_truth/odom；car 用 /odometry/filtered (CGI410 SBG EllipseD EKF)；也可通过 launch arg odom_source:=sim|car 切换
+    output_frame: track
+
+    # ---- 输出频率 ----
+    publish_rate: 10.0
+
+    # ---- 关键帧策略（阶段 2 启用） ----
+    # kf_translation_threshold: 1.0
+    # kf_rotation_threshold: 0.26
+    # window_size: 30
+    # optimize_every_kf: 10
+
+    # ---- 关联求解（阶段 2 启用） ----
+    # association_mahal_threshold: 7.81
+    # association_euclid_fallback: 1.5
+    # observation_sigma_depth: 1.5
+
+    # ---- 鲁棒核（阶段 2 启用） ----
+    # huber_delta: 1.0
+
+    # ---- 回环检测（阶段 3 启用） ----
+    # loop_closure_dist: 3.0
+    # loop_closure_min_sep: 20

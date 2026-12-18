@@ -1,5 +1,5 @@
 # governance phase 3 — environment profile: sim
-# 适用场景: EUFS 仿真链 (qutms_eufs_bridge/launch/yolo_autonomous_loop.launch.py)
+# 适用场景: EUFS 仿真链 (cqut_eufs_bridge/launch/yolo_autonomous_loop.launch.py)
 # 数值来源: eufs_racecar/urdf 与 eufs_config/config (仿真 URDF/配置, 非实测)
 # 最近更新: 2026-11-02 (governance phase 3)
 #

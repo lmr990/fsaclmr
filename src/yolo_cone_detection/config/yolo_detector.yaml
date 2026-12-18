@@ -2,7 +2,7 @@ yolo_detector_node:
   ros__parameters:
     # ---- Paths ----
     # Absolute path to the TCone-YOLO repository root. Leave empty to
-    # auto-detect (QUTMS_TCONE_YOLO_PATH, ~/qutms_ws/src, or the workspace
+    # auto-detect (CQUT_TCONE_YOLO_PATH, ~/cqut_ws/src, or the workspace
     # containing this package), so copies of the workspace both work.
     tcone_yolo_path: ""
 

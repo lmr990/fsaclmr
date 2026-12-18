@@ -43,7 +43,7 @@ def generate_launch_description():
             ),
             DeclareLaunchArgument(
                 "tcone_yolo_path",
-                default_value="/home/user/qutms_ws/src/TCone-YOLO-main",
+                default_value="/home/user/cqut_ws/src/TCone-YOLO-main",
                 description="Absolute path to the TCone-YOLO repository root",
             ),
             yolo_node,

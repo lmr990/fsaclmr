@@ -11,7 +11,7 @@
 // ROS  srvs
 #include <std_srvs/srv/trigger.hpp>
 
-// QUTMS messages
+// LMR messages
 #include <driverless_msgs/msg/cone.hpp>
 #include <driverless_msgs/msg/cone_detection_stamped.hpp>
 

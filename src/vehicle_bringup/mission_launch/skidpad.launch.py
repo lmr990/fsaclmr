@@ -5,7 +5,7 @@ consumes /planning/path_with_speeds from the skidpad planner. The ZED wrapper,
 YOLO detector, cone mapper and static camera TF come from
 zed_real_pipeline.launch.py.
 
-The simulation acceptance uses qutms_eufs_bridge/yolo_autonomous_loop.launch.py
+The simulation acceptance uses cqut_eufs_bridge/yolo_autonomous_loop.launch.py
 with planner:=skidpad instead; this launch is for the vehicle.
 """
 # F3 依赖: 本 launch 内含 zed_real_pipeline, 依赖 ZED wrapper 的

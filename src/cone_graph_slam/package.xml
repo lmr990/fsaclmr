@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>cone_graph_slam</name>
+  <version>0.0.1</version>
+  <description>
+    g2o-based graph SLAM for cone-based racecar localization.
+    Jointly optimizes vehicle SE2 poses and cone XY landmarks.
+    Subscribes /mapping/cone_map and /odometry/sbg_ekf,
+    emits /graph/cone_map optimized and /graph/pose.
+  </description>
+  <maintainer email="lmr@todo.todo">lmr</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <depend>driverless_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>visualization_msgs</depend>
+  <depend>tf2</depend>
+  <depend>tf2_ros</depend>
+  <depend>tf2_geometry_msgs</depend>
+  <depend>Eigen3</depend>
+
+  <!-- g2o is a standalone non-ROS CMake lib installed offline at /home/lmr/extern/g2o_install.
+       It is resolved purely by find_package(g2o) in CMakeLists.txt; we do NOT declare it as a
+       <depend> here, otherwise colcon/ament tries to source a non-existent package.sh. -->
+
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

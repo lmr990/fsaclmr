@@ -14,17 +14,17 @@ find_package(rcl_interfaces REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(rclcpp_components REQUIRED)
 
-add_compile_definitions(QUTMS_CAN_AV)
+add_compile_definitions(CQUT_CAN_AV)
 
 include_directories(
   include
-  ${CMAKE_CURRENT_SOURCE_DIR}/../QUTMS_Embedded_Common/include
+  ${CMAKE_CURRENT_SOURCE_DIR}/../CQUT_Embedded_Common/include
   ${CMAKE_CURRENT_SOURCE_DIR}/../driverless_common/include
 )
 
 set (SOURCES
-  ${CMAKE_CURRENT_SOURCE_DIR}/../QUTMS_Embedded_Common/src/CAN_AV.c
-  ${CMAKE_CURRENT_SOURCE_DIR}/../QUTMS_Embedded_Common/src/can_interface.cpp
+  ${CMAKE_CURRENT_SOURCE_DIR}/../CQUT_Embedded_Common/src/CAN_AV.c
+  ${CMAKE_CURRENT_SOURCE_DIR}/../CQUT_Embedded_Common/src/can_interface.cpp
 )
 
 SET_SOURCE_FILES_PROPERTIES(${SOURCES} PROPERTIES LANGUAGE CXX )

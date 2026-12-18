@@ -16,8 +16,8 @@ setup(
     install_requires=["setuptools"],
     zip_safe=True,
     maintainer="Alastair Bradford",
-    maintainer_email="team@qutmotorsport.com",
-    description="QUTMS Driverless common Python modules",
+    maintainer_email="team@lmr.edu.cn",
+    description="LMR Driverless common Python modules",
     license="MIT",
     tests_require=["pytest"],
     entry_points={

@@ -1,0 +1,42 @@
+# C++ ZED-SDK-direct perception node config.
+# Real-vehicle backend; the Python node_yolo_detector remains for Gazebo sim.
+zed_sdk_perception:
+  ros__parameters:
+    # ---- ZED camera ----
+    zed_resolution: "HD720"        # HD720 | HD1080 | VGA
+    zed_fps: 30
+    zed_depth_mode: "QUALITY"      # PERFORMANCE | QUALITY | ULTRA | NEURAL
+    zed_grab_frame_rate: 30
+
+    # ---- YOLO TensorRT ----
+    engine_path: "/home/lmr/lmr/cqut_ws/src/TCone-YOLO-main/weights/best.engine"
+    # Class id mapping (must match your trained model):
+    #   YOLO class 0 -> blue, 4 -> yellow, else orange
+    blue_class_id: 0
+    yellow_class_id: 4
+    yolo_conf_threshold: 0.40       # low gate: let distant cones reach the ZED EKF
+
+    # ---- 3D fusion (ZED SDK CustomBoxObjects) ----
+    box_expand_per_side: 0.05       # expand box by 5% before handing to SDK
+    enable_zed_tracking: true       # SDK EKF temporal tracking (anti ghost-cone)
+
+    # ---- distance-tiered tracker confidence gate (0-100 scale) ----
+    # Near cones seen clearly -> demand high tracker confidence.
+    # Far cones naturally weaker -> relax to let EKF accumulate evidence.
+    conf_near: 60.0                 # 0 - dist_near_m
+    conf_mid: 40.0                  # dist_near_m - dist_mid_m
+    conf_far: 25.0                  # dist_mid_m - dist_far_m
+    dist_near_m: 8.0
+    dist_mid_m: 15.0
+    dist_far_m: 25.0                # cones beyond this are dropped entirely
+
+    # ---- motion-state ghost-cone filter ----
+    # When moving, only accept tracking_state == OK (SEARCHING = linear
+    # extrapolation that diverges in turns -> ghost cones). When stationary,
+    # allow SEARCHING so bench testing still outputs detections.
+    motion_speed_threshold: 0.1     # m/s; above = moving, below = stationary
+
+    # ---- output ----
+    publish_topic: "slam/cone_detection"
+    frame_id: "zed_camera_link"
+    min_cones_for_publish: 0        # publish even with 0 cones (keeps QoS alive)

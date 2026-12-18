@@ -36,13 +36,10 @@ urinay_path_bridge_node:
     velocity_topic: /vehicle/velocity
     use_velocity_seed: true
     speed_profile:
-      # Same 1.5 m/s cap as ft_planner so the two planners can be compared
-      # fairly (camera-only perception; raise both together after validating
-      # detection rate).
-      speed_cap: 1.5
-      max_lateral_acc: 3.0
-      max_accel: 1.0
-      max_brake: 2.0
-      min_speed: 0.8
-      curvature_lookahead_m: 5.0
+      speed_cap: 3.0
+      max_lateral_acc: 4.0
+      max_accel: 3.0
+      max_brake: 4.0
+      min_speed: 1.0
+      curvature_lookahead_m: 8.0
       decel_to_stop_at_end: true

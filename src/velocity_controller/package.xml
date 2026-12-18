@@ -16,7 +16,7 @@
     <depend>rcl_interfaces</depend>
 
     <!-- Custom Packages -->
-    <depend>QUTMS_Embedded_Common</depend>
+    <depend>CQUT_Embedded_Common</depend>
 
     <buildtool_depend>ament_cmake</buildtool_depend>
 

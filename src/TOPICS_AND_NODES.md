@@ -1,4 +1,4 @@
-# QUTMS Driverless × EUFS — 话题、节点与 TF 清单（治理版）
+# LMR Driverless × EUFS — 话题、节点与 TF 清单（治理版）
 
 > **生成方式**：话题/服务/TF 条目由 `scripts/topic_inventory.py` 对 `src/` 全仓
 > `create_publisher / create_subscription / create_service / create_client`
@@ -15,7 +15,7 @@
 
 | 链 | 入口 launch | 感知 | 建图 | 规划 | 控制 |
 |---|---|---|---|---|---|
-| **sim** | `qutms_eufs_bridge/launch/yolo_autonomous_loop.launch.py` | EUFS Gazebo 相机 → yolo_detector_node | cone_mapper_node | urinay(+bridge)/ft/skidpad | path_tracker → sim 插件 |
+| **sim** | `cqut_eufs_bridge/launch/yolo_autonomous_loop.launch.py` | EUFS Gazebo 相机 → yolo_detector_node | cone_mapper_node | urinay(+bridge)/ft/skidpad | path_tracker → sim 插件 |
 | **bench/real** | `yolo_cone_detection/launch/zed_real_pipeline.launch.py` | ZED 2i → yolo_detector_node | cone_mapper_node | 同上（按 mission） | path_tracker → canbus |
 | **skidpad mission** | `vehicle_bringup/launch/mission_launch/skidpad.launch.py`（内含 zed_real_pipeline） | 同 real | cone_mapper_node | skidpad_planner + warmup | path_tracker |
 
@@ -62,7 +62,7 @@ KEEP_LAST depth 1 / VOLATILE）；`ALL` = `QOS_ALL`（RELIABLE / depth 100）；
 
 | 话题 | 类型 | 生产者 | 消费者 | QoS | 备注 |
 |---|---|---|---|---|---|
-| `system/av_state` | driverless_msgs/AVStateStamped | node_vehicle_supervisor、node_vehicle_supervisor_spoof | qutms_test_gui（vehicle_state）、node_display | d1 | AS 状态机 |
+| `system/av_state` | driverless_msgs/AVStateStamped | node_vehicle_supervisor、node_vehicle_supervisor_spoof | cqut_test_gui（vehicle_state）、node_display | d1 | AS 状态机 |
 | `system/ros_state` | driverless_msgs/ROSStateStamped | 两个 supervisor 同上 | GUI | d1 | ROS 侧状态 |
 | `system/as_status` | driverless_msgs/State | node_state_controller（C++？见注） | GUI | d1 | AS 状态（Inspection/EBS 等）；生产者为 terminal_control 状态控制器 |
 | `/system/laps_completed` | std_msgs/UInt8 | node_vehicle_supervisor（等） | GUI | d1 | 圈数 |

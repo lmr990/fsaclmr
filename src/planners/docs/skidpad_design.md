@@ -2,7 +2,7 @@
 
 > 分支 `skidpad-mode`，HEAD `bcc90e8` 基线上的增量设计。
 > 配套文档：[验收报告](skidpad_acceptance.md)、[RViz 截图](skidpad_rviz.png)、[planners/README](../README.md)。
-> 代码位置：`src/planners/planners/skidpad_*.py`、`src/planners/config/skidpad.yaml`、`src/vehicle_bringup/`（任务层）、`src/qutms_test_gui/`（一键启动）。
+> 代码位置：`src/planners/planners/skidpad_*.py`、`src/planners/config/skidpad.yaml`、`src/vehicle_bringup/`（任务层）、`src/cqut_test_gui/`（一键启动）。
 
 ---
 
@@ -65,9 +65,9 @@
 | `config/skidpad.yaml` | — | 全部参数（禁止散落硬编码） |
 | `vehicle_bringup/node_skidpad_handler.py` | ROS 节点 | 与 trackdrive handler 同构：AV/ROS 状态、debug 模式；订阅 `planning/skidpad_state` 计 1–4 圈，FINISHED → shutdown |
 | `vehicle_bringup/mission_launch/skidpad.launch.py` | launch | 实车任务：ZED 管线 + skidpad planner + 跟踪器（无 Nav2） |
-| `qutms_eufs_bridge/yolo_autonomous_loop.launch.py` | launch | 仿真一键入口；**守卫**：`track:=skidpad` ⇒ 强制 `planner:=skidpad` 且默认关前馈 |
+| `cqut_eufs_bridge/yolo_autonomous_loop.launch.py` | launch | 仿真一键入口；**守卫**：`track:=skidpad` ⇒ 强制 `planner:=skidpad` 且默认关前馈 |
 | `planners/skidpad_yolo_warmup.py` | CLI/GUI 助手 | 仿真冷启动热身：GT 圈建图 → 复位 → 交还 production planner |
-| `qutms_test_gui`（main_window） | GUI | skidpad 赛道 + Start Simulator = 一键（仿真 RUNNING 后自动拉起热身助手） |
+| `cqut_test_gui`（main_window） | GUI | skidpad 赛道 + Start Simulator = 一键（仿真 RUNNING 后自动拉起热身助手） |
 
 ### 2.3 话题接口
 
@@ -246,7 +246,7 @@ EUFS `skidpad` 赛道，`speed_cap=1.2 m/s`（测试值）、`ff_gain=0`，两�
 
 - 参数全集：[`config/skidpad.yaml`](../config/skidpad.yaml)（几何/拟合门/进度/速度，注释含依据）。
 - 测试：[`test/test_skidpad_geometry.py`](../test/test_skidpad_geometry.py)、[`test_skidpad_fitting.py`](../test/test_skidpad_fitting.py)、[`test_skidpad_progress.py`](../test/test_skidpad_progress.py)。
-- 启动：仿真 `ros2 launch qutms_eufs_bridge yolo_autonomous_loop.launch.py track:=skidpad`（+ GUI 一键）；实车 `ros2 launch vehicle_bringup skidpad.launch.py`。
+- 启动：仿真 `ros2 launch cqut_eufs_bridge yolo_autonomous_loop.launch.py track:=skidpad`（+ GUI 一键）；实车 `ros2 launch vehicle_bringup skidpad.launch.py`。
 - 验收数据与统计脚本：[`docs/skidpad_acceptance.md`](skidpad_acceptance.md)、[`scripts/skidpad_acceptance_stats.py`](../scripts/skidpad_acceptance_stats.py)。
 
 ### 关键实测数字备忘

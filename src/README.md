@@ -1,8 +1,8 @@
-# QUTMS Driverless × EUFS Simulator — ROS2 工作区使用文档
+# LMR Driverless × EUFS Simulator — ROS2 工作区使用文档
 
 ## 1. 这是什么
 
-本 `src/` 目录包含 QUTMS Driverless 自动驾驶系统与 EUFS Simulator 仿真环境的全部 ROS2 包。
+本 `src/` 目录包含 LMR Driverless 自动驾驶系统与 EUFS Simulator 仿真环境的全部 ROS2 包。
 将此目录复制到 ROS2 工作区后，编译即可使用。
 
 ## 2. 包清单
@@ -25,7 +25,7 @@
 |------|---------|------|
 | driverless_msgs | ament_cmake | 自定义消息/服务定义（Cone、State、AVState 等） |
 | driverless_common | ament_python | 公共工具库 |
-| QUTMS_Embedded_Common | ament_cmake | 嵌入式公共代码（CAN 通信等） |
+| CQUT_Embedded_Common | ament_cmake | 嵌入式公共代码（CAN 通信等） |
 | rviz_marker_plugins | ament_cmake | RViz 自定义可视化插件 |
 
 ### 控制（3 个）
@@ -68,8 +68,8 @@
 
 | 包名 | 构建类型 | 说明 |
 |------|---------|------|
-| qutms_eufs_bridge | ament_python | QUTMS↔eufs 桥接 launch 包 |
-| qutms_test_gui | ament_python | 测试管理 GUI（PySide6 + rclpy） |
+| cqut_eufs_bridge | ament_python | LMR↔eufs 桥接 launch 包 |
+| cqut_test_gui | ament_python | 测试管理 GUI（PySide6 + rclpy） |
 
 ### 视觉感知与规划（3 个）
 
@@ -93,15 +93,15 @@
 
 ## 4. 首次使用：最小控制闭环测试
 
-最小控制闭环 = EUFS 仿真 + QUTMS vel_to_ackermann 控制器，不需要感知/规划/导航。
+最小控制闭环 = EUFS 仿真 + LMR vel_to_ackermann 控制器，不需要感知/规划/导航。
 
 ### 4.1 复制到 ROS2 环境
 
 ```bash
 # 在 Ubuntu ROS2 机器上
-mkdir -p ~/qutms_ws/src
-# 将本 src/ 目录的全部内容复制到 ~/qutms_ws/src/
-cp -r /path/to/src/* ~/qutms_ws/src/
+mkdir -p ~/cqut_ws/src
+# 将本 src/ 目录的全部内容复制到 ~/cqut_ws/src/
+cp -r /path/to/src/* ~/cqut_ws/src/
 ```
 
 ### 4.2 安装 GUI 依赖
@@ -113,7 +113,7 @@ pip install PySide6
 ### 4.3 编译
 
 ```bash
-cd ~/qutms_ws
+cd ~/cqut_ws
 
 # 第一步：先编译消息包（其他包依赖它）
 colcon build --packages-select driverless_msgs
@@ -123,8 +123,8 @@ source install/setup.bash
 colcon build --packages-select \
   driverless_msgs \
   controllers \
-  qutms_eufs_bridge \
-  qutms_test_gui \
+  cqut_eufs_bridge \
+  cqut_test_gui \
   eufs_launcher eufs_config eufs_models eufs_plugins eufs_racecar eufs_rqt eufs_tracks
 
 # 第三步：source 环境
@@ -136,7 +136,7 @@ source install/setup.bash
 #### 方式 A：通过 GUI 启动（推荐）
 
 ```bash
-ros2 run qutms_test_gui qutms_test_gui
+ros2 run cqut_test_gui cqut_test_gui
 ```
 
 GUI 打开后：
@@ -149,15 +149,15 @@ GUI 打开后：
 
 ```bash
 # 终端 1：最小控制闭环
-ros2 launch qutms_eufs_bridge minimal_control_loop.launch.py
+ros2 launch cqut_eufs_bridge minimal_control_loop.launch.py
 
 # 或：YOLO 视觉自动驾驶闭环（planner: urinay | ft）
-ros2 launch qutms_eufs_bridge yolo_autonomous_loop.launch.py \
+ros2 launch cqut_eufs_bridge yolo_autonomous_loop.launch.py \
   track:=small_oval planner:=urinay
 ```
 
-`tcone_yolo_path` 默认为空，YOLO 节点会自动查找：`QUTMS_TCONE_YOLO_PATH` 环境变量
-→ 当前工作目录/包所在工作区的 `src/TCone-YOLO-main` → `~/qutms_ws/src/TCone-YOLO-main`。
+`tcone_yolo_path` 默认为空，YOLO 节点会自动查找：`CQUT_TCONE_YOLO_PATH` 环境变量
+→ 当前工作目录/包所在工作区的 `src/TCone-YOLO-main` → `~/cqut_ws/src/TCone-YOLO-main`。
 也可显式传入 `tcone_yolo_path:=/abs/path/to/TCone-YOLO-main`。
 
 ### 4.5 测试车辆运动
@@ -186,7 +186,7 @@ Gazebo 中车辆应开始直线移动，`/vehicle/velocity` 应显示 ~0.5 m/s�
 如果需要完整的感知→规划→控制闭环：
 
 ```bash
-cd ~/qutms_ws
+cd ~/cqut_ws
 
 # 先编译消息和公共包
 colcon build --packages-select driverless_msgs driverless_common
@@ -198,15 +198,15 @@ colcon build
 source install/setup.bash
 ```
 
-> 注意：`QUTMS_Embedded_Common` 可能需要 git submodule 初始化。
+> 注意：`CQUT_Embedded_Common` 可能需要 git submodule 初始化。
 > 如果编译报错缺头文件，先执行：
 > ```bash
-> cd src/QUTMS_Embedded_Common
+> cd src/CQUT_Embedded_Common
 > git submodule update --init
 > ```
 > 如果不需要 CAN 总线功能，可以跳过：
 > ```bash
-> colcon build --packages-skip QUTMS_Embedded_Common canbus steering_actuator
+> colcon build --packages-skip CQUT_Embedded_Common canbus steering_actuator
 > ```
 
 ## 6. 控制闭环数据流
@@ -320,11 +320,11 @@ source install/setup.bash
 # 然后再编译其他包
 ```
 
-### QUTMS_Embedded_Common 编译报错？
+### CQUT_Embedded_Common 编译报错？
 
 ```bash
 # 跳过不需要的硬件包
-colcon build --packages-skip QUTMS_Embedded_Common canbus steering_actuator
+colcon build --packages-skip CQUT_Embedded_Common canbus steering_actuator
 ```
 
 ### GUI 启动报 No module named PySide6？
@@ -352,7 +352,7 @@ eufs_sim 声明支持 ROS2 Galactic。在 Humble 上可能需要少量修改。
 ### 日志文件在哪？
 
 ```
-~/qutms_ws/logs/qutms_gui.log
+~/cqut_ws/logs/cqut_gui.log
 ```
 
 （相对于启动 GUI 时的工作目录）
@@ -361,15 +361,15 @@ eufs_sim 声明支持 ROS2 Galactic。在 Humble 上可能需要少量修改。
 
 | Launch 文件 | 作用 |
 |------------|------|
-| `qutms_eufs_bridge/minimal_control_loop.launch.py` | eufs + QUTMS 控制器（最小闭环） |
-| `qutms_eufs_bridge/eufs_control_sim.launch.py` | 仅 eufs 仿真（无控制器） |
-| `qutms_eufs_bridge/qutms_controller.launch.py` | 仅 QUTMS vel_to_ackermann 控制器 |
+| `cqut_eufs_bridge/minimal_control_loop.launch.py` | eufs + LMR 控制器（最小闭环） |
+| `cqut_eufs_bridge/eufs_control_sim.launch.py` | 仅 eufs 仿真（无控制器） |
+| `cqut_eufs_bridge/cqut_controller.launch.py` | 仅 LMR vel_to_ackermann 控制器 |
 
 ## 12. 快速验证清单
 
 编译成功后，依次验证：
 
-- [ ] `ros2 run qutms_test_gui qutms_test_gui` GUI 能启动
+- [ ] `ros2 run cqut_test_gui cqut_test_gui` GUI 能启动
 - [ ] GUI 中 ROS2 状态显示 CONNECTED
 - [ ] 点击 Start Simulator 后 Nodes 页出现节点
 - [ ] Topics 页出现 `/control/driving_command`
